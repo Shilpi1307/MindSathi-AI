@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A7A72">
+  <title>MindSathi AI — Bilingual Mental Wellness Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a href="#home" class="brand" data-nav="home" aria-label="MindSathi AI Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="brand-lotus" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 5C14.5 10.5 14.5 17.5 18 23C21.5 17.5 21.5 10.5 18 5Z" fill="currentColor" fill-opacity="0.92"/>
+              <path d="M18 23C12 20.5 7.5 15 6.5 9.5C11.5 10.5 15.8 14.5 18 23Z" fill="currentColor" fill-opacity="0.65"/>
+              <path d="M18 23C24 20.5 28.5 15 29.5 9.5C24.5 10.5 20.2 14.5 18 23Z" fill="currentColor" fill-opacity="0.65"/>
+              <path d="M8 26.5C11 28.8 14.4 30 18 30C21.6 30 25 28.8 28 26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">MindSathi AI</span>
+            <span class="brand-tagline">मन और साथ • Wellness</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Workspace sections">
+        <button type="button" class="nav-item active" data-nav="home" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="companion">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>AI Companion</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="moods">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <path d="M7 14l4-4 4 3 5-6"/>
+          </svg>
+          <span>Mood History</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="journal">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+          <span>Personal Journal</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="activities">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 22c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 22V8"/>
+            <path d="M12 8c0-3.31 2.69-6 6-6 0 3.31-2.69 6-6 6z"/>
+            <path d="M12 8c0-3.31-2.69-6-6-6 0 3.31 2.69 6 6 6z"/>
+          </svg>
+          <span>Wellness Activities</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="community">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Community Support</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="backendStatusPill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="backendStatusText">Checking AI status…</span>
+        </div>
+        <p class="sidebar-disclaimer">
+          Non-diagnostic wellness support. Not medical advice or an emergency service.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h12"/>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="topbar-kicker">MindSathi AI</span>
+            <span class="topbar-page-title" id="topbarPageTitle">Home</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="mood-context-pill" id="activeMoodPill" hidden>
+            <span id="activeMoodPillText">Mood: —</span>
+          </div>
+          <label class="lang-control" for="globalLanguage">
+            <span class="sr-only">Conversation language</span>
+            <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <select id="globalLanguage" aria-label="Preferred language">
+              <option value="auto">Auto (EN / HI / Hinglish)</option>
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="hinglish">Hinglish</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <!-- ================= 1. HOME / DASHBOARD VIEW ================= -->
+        <section class="view active" id="view-home" data-view="home" aria-labelledby="homeGreeting">
+          <div class="dashboard-hero">
+            <div class="hero-copy">
+              <span class="pill-badge">COMMUNITY-CENTERED WELLNESS</span>
+              <h1 class="hero-greeting" id="homeGreeting">Good evening</h1>
+              <p class="hero-subtitle">You deserve a moment for yourself.</p>
+              <p class="hero-caption">
+                Check in gently with your feelings, write a quiet reflection, or talk with MindSathi AI in Hindi, English, or Hinglish.
+              </p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="ambient-orb orb-1"></div>
+              <div class="ambient-orb orb-2"></div>
+              <div class="hero-quote-card">
+                <span class="quote-tag">Breathe &amp; arrive</span>
+                <p>“धैर्य और अपनापन — एक छोटा सा विराम भी काफ़ी होता है।”</p>
+                <small>Even a small pause is enough.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Today's Mood Check-in -->
+            <article class="card card-mood-checkin">
+              <div class="card-header">
+                <div>
+                  <h2>Today's mood check-in</h2>
+                  <p class="card-sub">Tap what feels closest right now — this gently shapes MindSathi's tone.</p>
+                </div>
+                <span class="badge-soft" id="todayMoodStatusBadge">No check-in today</span>
+              </div>
+
+              <div class="mood-selector" role="group" aria-label="Select your current mood">
+                <button type="button" class="mood-chip" data-mood="Calm" data-emoji="🙂">
+                  <span class="mood-emoji" aria-hidden="true">🙂</span>
+                  <span class="mood-label">Calm</span>
+                </button>
+                <button type="button" class="mood-chip" data-mood="Okay" data-emoji="😐">
+                  <span class="mood-emoji" aria-hidden="true">😐</span>
+                  <span class="mood-label">Okay</span>
+                </button>
+                <button type="button" class="mood-chip" data-mood="Stressed" data-emoji="😣">
+                  <span class="mood-emoji" aria-hidden="true">😣</span>
+                  <span class="mood-label">Stressed</span>
+                </button>
+                <button type="button" class="mood-chip" data-mood="Low" data-emoji="😔">
+                  <span class="mood-emoji" aria-hidden="true">😔</span>
+                  <span class="mood-label">Low</span>
+                </button>
+                <button type="button" class="mood-chip" data-mood="Overwhelmed" data-emoji="😵">
+                  <span class="mood-emoji" aria-hidden="true">😵</span>
+                  <span class="mood-label">Overwhelmed</span>
+                </button>
+              </div>
+
+              <div class="mood-note-row">
+                <input type="text" id="homeMoodNote" class="text-input" maxlength="180" placeholder="Optional: add a quick note about why (e.g., exam pressure, tired after work)…" aria-label="Optional note for mood check-in">
+                <button type="button" class="btn btn-primary" id="saveHomeMoodBtn">Log check-in</button>
+              </div>
+              <p class="storage-hint">
+                Stored locally in this browser only — no server account or cloud database connected yet.
+              </p>
+            </article>
+
+            <!-- Today's Wellbeing Summary -->
+            <article class="card card-wellbeing-summary">
+              <div class="card-header">
+                <div>
+                  <h2>Today's wellbeing summary</h2>
+                  <p class="card-sub">Reflects only what you've genuinely logged today.</p>
+                </div>
+              </div>
+              <div class="summary-metrics">
+                <div class="metric-tile">
+                  <span class="metric-label">Current mood</span>
+                  <strong class="metric-value" id="summaryMoodValue">—</strong>
+                  <span class="metric-meta" id="summaryMoodMeta">Not checked in yet</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Check-ins today</span>
+                  <strong class="metric-value" id="summaryCheckinsCount">0</strong>
+                  <span class="metric-meta">Real logged moments</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Wellness steps</span>
+                  <strong class="metric-value" id="summaryActivitiesCount">0</strong>
+                  <span class="metric-meta">Breathing, grounding, reflection</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Journal notes</span>
+                  <strong class="metric-value" id="summaryJournalCount">0</strong>
+                  <span class="metric-meta">Private browser notes</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- AI Companion Welcome Section -->
+            <article class="card card-companion-welcome">
+              <div class="companion-welcome-head">
+                <div class="avatar-badge" aria-hidden="true">मि</div>
+                <div>
+                  <span class="eyebrow">BILINGUAL AI COMPANION</span>
+                  <h2>Talk with MindSathi AI</h2>
+                </div>
+              </div>
+              <p class="card-body-text">
+                Share whatever is weighing on you in <strong>Hindi, English, or Hinglish</strong>. Powered by Gemini for thoughtful, non-diagnostic support and gentle next steps.
+              </p>
+              <div class="starter-pills" aria-label="Quick conversation starters">
+                <button type="button" class="starter-pill" data-starter="Aaj kaafi stressed feel ho raha hai, can we slow down together?">
+                  “Aaj kaafi stressed feel ho raha hai…”
+                </button>
+                <button type="button" class="starter-pill" data-starter="मुझे आज मन थोड़ा भारी लग रहा है, बात करने का मन है।">
+                  “मुझे आज मन थोड़ा भारी लग रहा है…”
+                </button>
+                <button type="button" class="starter-pill" data-starter="Help me untangle an overwhelming to-do list calmly.">
+                  “Help me untangle an overwhelming day”
+                </button>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" data-nav-trigger="companion">Open AI Companion</button>
+                <button type="button" class="btn btn-ghost" data-nav-trigger="community">Human support pathways</button>
+              </div>
+            </article>
+
+            <!-- Personalized Daily Suggestion Card -->
+            <article class="card card-daily-suggestion" id="dailySuggestionCard">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow eyebrow-lavender">GENTLE NEXT STEP</span>
+                  <h2 id="suggestionTitle">Start with a 60-second check-in</h2>
+                </div>
+                <span class="suggestion-icon" aria-hidden="true">🌿</span>
+              </div>
+              <p class="card-body-text" id="suggestionBody">
+                When you choose how you feel today, MindSathi adapts this card with a tailored grounding, breathing, or reflection step for your current state.
+              </p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary" id="suggestionActionBtn">Try 4-4-6 Breathing</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Actions -->
+          <section class="quick-actions-section" aria-label="Quick wellness actions">
+            <div class="section-heading">
+              <h2>Quick actions</h2>
+              <p>Small, manageable steps whenever you need a reset.</p>
+            </div>
+            <div class="quick-actions-grid">
+              <button type="button" class="quick-action-card qa-teal" id="qaBreathing">
+                <div class="qa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 3"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>Guided Breathing</h3>
+                  <p>4-4-6 calming pace to steady your nervous system</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button type="button" class="quick-action-card qa-sage" id="qaJournaling">
+                <div class="qa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>Write in Journal</h3>
+                  <p>Put thoughts into words privately with gentle prompts</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button type="button" class="quick-action-card qa-lavender" id="qaTalkAI">
+                <div class="qa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </div>
+                <div class="qa-text">
+                  <h3>Talk to MindSathi</h3>
+                  <p>Bilingual AI reflection in Hindi, Hinglish, or English</p>
+                </div>
+                <span class="qa-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================= 2. AI COMPANION VIEW ================= -->
+        <section class="view" id="view-companion" data-view="companion" aria-labelledby="companionHeading" hidden>
+          <div class="chat-layout">
+            <div class="chat-surface card">
+              <div class="chat-header">
+                <div class="chat-identity">
+                  <div class="avatar-badge" aria-hidden="true">मि</div>
+                  <div>
+                    <h1 id="companionHeading" class="chat-title">MindSathi AI Companion</h1>
+                    <p class="chat-subtitle">
+                      Bilingual Hindi, Hinglish &amp; English • <span id="chatMoodContextLabel">No mood tag selected</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="chat-header-actions">
+                  <label class="inline-lang" for="chatLanguage">
+                    <span class="sr-only">Chat language</span>
+                    <select id="chatLanguage" aria-label="Chat response language">
+                      <option value="auto">Auto</option>
+                      <option value="en">English</option>
+                      <option value="hi">हिन्दी</option>
+                      <option value="hinglish">Hinglish</option>
+                    </select>
+                  </label>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearChatBtn">Clear chat</button>
+                </div>
+              </div>
+
+              <div class="chat-starters-bar" aria-label="Suggested conversation starters">
+                <span class="starters-label">Try asking:</span>
+                <button type="button" class="chip-btn" data-chat-prompt="Mujhe aaj kaafi overthinking ho rahi hai. Can we do a quick reset?">
+                  Overthinking reset (Hinglish)
+                </button>
+                <button type="button" class="chip-btn" data-chat-prompt="मुझे बहुत तनाव महसूस हो रहा है, कृपया कोई आसान शांत करने वाला तरीका बताएं।">
+                  तनाव कम करने का तरीका (Hindi)
+                </button>
+                <button type="button" class="chip-btn" data-chat-prompt="I feel drained after a long day and don't know how to unwind.">
+                  Unwind after a long day (English)
+                </button>
+                <button type="button" class="chip-btn" data-chat-prompt="Can you help me write a gentle message to tell a friend I need support?">
+                  Reach out to a friend
+                </button>
+              </div>
+
+              <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Conversation with MindSathi AI">
+                <!-- Messages populated dynamically -->
+              </div>
+
+              <form class="chat-composer" id="chatForm">
+                <div class="composer-box">
+                  <label class="sr-only" for="chatInput">Write your message to MindSathi AI</label>
+                  <textarea id="chatInput" rows="2" maxlength="4000" placeholder="Share what's on your mind in Hindi, English, or Hinglish… (Press Enter to send, Shift+Enter for new line)" required></textarea>
+                  <div class="composer-meta">
+                    <span class="char-count" id="chatCharCount">0 / 4000</span>
+                    <button type="submit" class="btn btn-primary" id="chatSendBtn">
+                      <span>Send</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <p class="chat-disclaimer">
+                  General, non-diagnostic wellness support only. Not medical advice, diagnosis, or a crisis service. Conversations are not saved to a server database.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 3. MOOD HISTORY VIEW ================= -->
+        <section class="view" id="view-moods" data-view="moods" aria-labelledby="moodsHeading" hidden>
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">EMOTIONAL AWARENESS</span>
+              <h1 id="moodsHeading">Mood History &amp; Trends</h1>
+              <p class="view-subtitle">
+                Honest tracking from your real check-ins. No pre-filled or simulated history is shown.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="moodsQuickAddBtn">+ Log mood check-in</button>
+          </div>
+
+          <div class="persistence-banner" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <span>
+              <strong>Local browser view:</strong> This starter does not yet include a backend database. Check-ins you log stay on this device's browser storage only and are ready to connect to a backend endpoint later.
+            </span>
+          </div>
+
+          <!-- Inline quick mood modal/card when clicking "+ Log mood check-in" -->
+          <article class="card inline-mood-logger" id="inlineMoodLogger" hidden>
+            <div class="card-header">
+              <h2>Record a mood check-in</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeInlineMoodBtn">Cancel</button>
+            </div>
+            <div class="mood-selector" id="moodPageSelector" role="group" aria-label="Choose mood">
+              <button type="button" class="mood-chip" data-page-mood="Calm" data-emoji="🙂"><span class="mood-emoji">🙂</span><span>Calm</span></button>
+              <button type="button" class="mood-chip" data-page-mood="Okay" data-emoji="😐"><span class="mood-emoji">😐</span><span>Okay</span></button>
+              <button type="button" class="mood-chip" data-page-mood="Stressed" data-emoji="😣"><span class="mood-emoji">😣</span><span>Stressed</span></button>
+              <button type="button" class="mood-chip" data-page-mood="Low" data-emoji="😔"><span class="mood-emoji">😔</span><span>Low</span></button>
+              <button type="button" class="mood-chip" data-page-mood="Overwhelmed" data-emoji="😵"><span class="mood-emoji">😵</span><span>Overwhelmed</span></button>
+            </div>
+            <div class="mood-note-row">
+              <input type="text" id="pageMoodNote" class="text-input" maxlength="180" placeholder="Optional reflection about this moment…">
+              <button type="button" class="btn btn-primary" id="savePageMoodBtn">Save check-in</button>
+            </div>
+          </article>
+
+          <div class="moods-grid">
+            <!-- Weekly Mood Visualization -->
+            <article class="card card-weekly-chart">
+              <div class="card-header">
+                <div>
+                  <h2>Weekly mood visualization</h2>
+                  <p class="card-sub">Last 7 days based strictly on your recorded check-ins.</p>
+                </div>
+              </div>
+              <div id="weeklyMoodChartContainer">
+                <!-- Populated dynamically: honest empty state or 7-day bars -->
+              </div>
+            </article>
+
+            <!-- Emotional Trends -->
+            <article class="card card-emotional-trends">
+              <div class="card-header">
+                <div>
+                  <h2>Emotional trends</h2>
+                  <p class="card-sub">Patterns derived only from your logged entries.</p>
+                </div>
+              </div>
+              <div id="emotionalTrendsContainer">
+                <!-- Populated dynamically -->
+              </div>
+            </article>
+          </div>
+
+          <!-- Mood History Cards -->
+          <article class="card card-mood-history-list">
+            <div class="card-header">
+              <div>
+                <h2>Check-in timeline</h2>
+                <p class="card-sub" id="moodHistoryCountLabel">0 check-ins recorded</p>
+              </div>
+            </div>
+            <div id="moodHistoryList">
+              <!-- Honest empty state or real mood history cards -->
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= 4. PERSONAL JOURNAL VIEW ================= -->
+        <section class="view" id="view-journal" data-view="journal" aria-labelledby="journalHeading" hidden>
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">PRIVATE REFLECTION</span>
+              <h1 id="journalHeading">Personal Journal</h1>
+              <p class="view-subtitle">
+                A quiet space to untangle thoughts in Hindi, Hinglish, or English. Saved only in your browser.
+              </p>
+            </div>
+          </div>
+
+          <div class="journal-layout">
+            <article class="card journal-editor-card">
+              <h2>New reflection</h2>
+              <div class="prompt-chips" aria-label="Optional journal prompts">
+                <button type="button" class="chip-btn" data-journal-prompt="What feels heaviest on my mind right now, and what part of it can wait?">
+                  What feels heaviest?
+                </button>
+                <button type="button" class="chip-btn" data-journal-prompt="Aaj ki ek chhoti si baat jiske liye main grateful hoon…">
+                  Ek chhoti gratitude (Hinglish)
+                </button>
+                <button type="button" class="chip-btn" data-journal-prompt="आज मैं अपने आपसे क्या नरम बात कहना चाहूँगा/चाहूँगी?">
+                  खुद से एक नरम बात (Hindi)
+                </button>
+              </div>
+
+              <form id="journalForm" class="journal-form">
+                <div class="form-row">
+                  <label class="field-label" for="journalTitle">Title (optional)</label>
+                  <input type="text" id="journalTitle" class="text-input" maxlength="100" placeholder="e.g., Quiet check-in after work">
+                </div>
+                <div class="form-row">
+                  <label class="field-label" for="journalBody">Your thoughts</label>
+                  <textarea id="journalBody" class="text-area" rows="6" maxlength="4000" placeholder="Write freely without judgement…" required></textarea>
+                </div>
+                <div class="form-footer">
+                  <label class="inline-field" for="journalMoodTag">
+                    <span>Mood tag:</span>
+                    <select id="journalMoodTag">
+                      <option value="">None</option>
+                      <option value="Calm">🙂 Calm</option>
+                      <option value="Okay">😐 Okay</option>
+                      <option value="Stressed">😣 Stressed</option>
+                      <option value="Low">😔 Low</option>
+                      <option value="Overwhelmed">😵 Overwhelmed</option>
+                    </select>
+                  </label>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save to browser journal</button>
+                  </div>
+                </div>
+                <p class="storage-hint">
+                  Entries stay strictly in this browser's local storage (not uploaded to a server). You can delete them anytime.
+                </p>
+              </form>
+            </article>
+
+            <article class="card journal-entries-card">
+              <div class="card-header">
+                <div>
+                  <h2>Saved reflections</h2>
+                  <p class="card-sub" id="journalCountLabel">0 entries</p>
+                </div>
+                <input type="search" id="journalSearch" class="search-input" placeholder="Search entries…" aria-label="Search journal entries">
+              </div>
+              <div id="journalEntriesList" class="journal-entries-list">
+                <!-- Honest empty state or entries -->
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 5. WELLNESS ACTIVITIES VIEW ================= -->
+        <section class="view" id="view-activities" data-view="activities" aria-labelledby="activitiesHeading" hidden>
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">RESTORATIVE PRACTICES</span>
+              <h1 id="activitiesHeading">Wellness Activities</h1>
+              <p class="view-subtitle">
+                Interactive, evidence-inspired practices to help you slow down, ground yourself, and reflect.
+              </p>
+            </div>
+          </div>
+
+          <div class="activities-grid">
+            <!-- 1. Guided Breathing -->
+            <article class="card activity-card activity-breathing" id="activity-breathing">
+              <div class="activity-head">
+                <span class="activity-pill pill-teal">4-4-6 Calming Pace</span>
+                <h2>Guided Breathing</h2>
+                <p>Follow the gentle circle to slow your heart rate and ease tension.</p>
+              </div>
+
+              <div class="breathing-stage">
+                <div class="breathing-ring" id="breathingOrb">
+                  <div class="breathing-core">
+                    <span class="breath-phase" id="breathPhaseLabel">Ready</span>
+                    <span class="breath-timer" id="breathTimerLabel">4 • 4 • 6</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="breathing-stats">
+                <span>Completed cycles: <strong id="breathCycleCount">0</strong></span>
+                <span id="breathStatusNote" aria-live="polite">Press Start when comfortable</span>
+              </div>
+
+              <div class="activity-controls">
+                <button type="button" class="btn btn-primary" id="breathToggleBtn">Start breathing</button>
+                <button type="button" class="btn btn-ghost" id="breathResetBtn">Reset</button>
+              </div>
+            </article>
+
+            <!-- 2. Grounding Exercise (5-4-3-2-1) -->
+            <article class="card activity-card activity-grounding" id="activity-grounding">
+              <div class="activity-head">
+                <span class="activity-pill pill-sage">Sensory Reset</span>
+                <h2>5-4-3-2-1 Grounding</h2>
+                <p>Bring your attention gently back into the room around you.</p>
+              </div>
+
+              <div class="grounding-progress">
+                <div class="progress-bar-track" aria-hidden="true">
+                  <div class="progress-bar-fill" id="groundingProgressBar" style="width: 0%"></div>
+                </div>
+                <span id="groundingProgressText">0 of 5 steps noticed</span>
+              </div>
+
+              <ul class="grounding-list" id="groundingList">
+                <li>
+                  <label class="check-step">
+                    <input type="checkbox" class="grounding-check" data-step="5">
+                    <span><strong>5 things you can see</strong> around you right now</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-step">
+                    <input type="checkbox" class="grounding-check" data-step="4">
+                    <span><strong>4 things you can feel</strong> (chair, fabric, feet on floor)</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-step">
+                    <input type="checkbox" class="grounding-check" data-step="3">
+                    <span><strong>3 sounds you can hear</strong> near or far</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-step">
+                    <input type="checkbox" class="grounding-check" data-step="2">
+                    <span><strong>2 scents you can notice</strong> (or two calm breaths)</span>
+                  </label>
+                </li>
+                <li>
+                  <label class="check-step">
+                    <input type="checkbox" class="grounding-check" data-step="1">
+                    <span><strong>1 kind thing</strong> you can say to yourself right now</span>
+                  </label>
+                </li>
+              </ul>
+
+              <div class="activity-controls">
+                <button type="button" class="btn btn-secondary" id="groundingCompleteBtn" disabled>Complete grounding</button>
+                <button type="button" class="btn btn-ghost" id="groundingResetBtn">Reset</button>
+              </div>
+            </article>
+
+            <!-- 3. Quick Expressive Journaling -->
+            <article class="card activity-card activity-journaling" id="activity-quick-journal">
+              <div class="activity-head">
+                <span class="activity-pill pill-lavender">Expressive Writing</span>
+                <h2>3-Minute Brain Unload</h2>
+                <p>Set down racing thoughts without editing yourself.</p>
+              </div>
+
+              <form id="quickJournalForm" class="quick-journal-form">
+                <label class="sr-only" for="quickJournalInput">Quick expressive note</label>
+                <textarea id="quickJournalInput" class="text-area" rows="4" maxlength="1500" placeholder="Right now, what is taking up the most space in my mind? (Write in any language…)"></textarea>
+                <div class="activity-controls">
+                  <button type="submit" class="btn btn-primary">Save to Journal</button>
+                  <button type="button" class="btn btn-ghost" id="quickJournalDiscussBtn">Discuss with MindSathi</button>
+                </div>
+              </form>
+            </article>
+
+            <!-- 4. Daily Reflection -->
+            <article class="card activity-card activity-reflection" id="activity-reflection">
+              <div class="activity-head">
+                <span class="activity-pill pill-amber">Mindful Check-in</span>
+                <h2>Daily Reflection</h2>
+                <p>Notice one steady anchor from today and set a gentle intention.</p>
+              </div>
+
+              <form id="dailyReflectionForm" class="reflection-form">
+                <div class="form-row">
+                  <label class="field-label" for="reflectionAnchor">One small thing that felt steady or kind today</label>
+                  <input type="text" id="reflectionAnchor" class="text-input" maxlength="200" placeholder="e.g., Chai break, finished one task, talked to a friend">
+                </div>
+                <div class="form-row">
+                  <label class="field-label" for="reflectionIntention">One gentle intention for the next few hours</label>
+                  <input type="text" id="reflectionIntention" class="text-input" maxlength="200" placeholder="e.g., Drink water and log off on time">
+                </div>
+                <div class="activity-controls">
+                  <button type="submit" class="btn btn-primary">Save reflection</button>
+                  <button type="button" class="btn btn-ghost" id="reflectionToAIBtn">Reflect with AI</button>
+                </div>
+              </form>
+              <p class="storage-hint" id="reflectionFeedback" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 6. COMMUNITY SUPPORT VIEW ================= -->
+        <section class="view" id="view-community" data-view="community" aria-labelledby="communityHeading" hidden>
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">HUMAN CONNECTION FIRST</span>
+              <h1 id="communityHeading">Community &amp; Human Support</h1>
+              <p class="view-subtitle">
+                AI is a gentle companion, never a replacement for real people. MindSathi never shares your private conversations publicly.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-grid">
+            <!-- Trusted-person support pathway -->
+            <article class="card card-trusted-person">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">TRUSTED-PERSON PATHWAY</span>
+                  <h2>Reach out to someone you trust</h2>
+                </div>
+              </div>
+              <p class="card-body-text">
+                Starting a conversation when you feel low or overwhelmed can be the hardest part. Choose a gentle template below, adapt it, and send it to a friend, sibling, parent, or mentor.
+              </p>
+
+              <div class="template-tabs" role="group" aria-label="Message language template">
+                <button type="button" class="chip-btn active" data-outreach-lang="en">English</button>
+                <button type="button" class="chip-btn" data-outreach-lang="hinglish">Hinglish</button>
+                <button type="button" class="chip-btn" data-outreach-lang="hi">हिन्दी</button>
+              </div>
+
+              <label class="sr-only" for="outreachMessageBox">Message to send to a trusted person</label>
+              <textarea id="outreachMessageBox" class="text-area" rows="4"></textarea>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" id="copyOutreachBtn">Copy message</button>
+                <span class="copy-status" id="copyOutreachStatus" aria-live="polite"></span>
+              </div>
+
+              <div class="privacy-note">
+                <strong>Private by design:</strong> There is no public forum here so your personal feelings are never exposed to strangers or unmoderated threads.
+              </div>
+            </article>
+
+            <!-- Professional support resources (live /api/resources) -->
+            <article class="card card-professional-resources">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow eyebrow-lavender">PROFESSIONAL &amp; EMERGENCY CARE</span>
+                  <h2>Qualified Support Resources</h2>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="refreshResourcesBtn">Refresh</button>
+              </div>
+
+              <div id="resourcesContent" class="resources-content" aria-live="polite">
+                <p class="muted">Loading resource guidance from server…</p>
+              </div>
+
+              <div class="safety-box">
+                <h3>If you are in immediate danger</h3>
+                <p>
+                  Please contact local emergency services right away or go to the nearest hospital emergency department. Tell a trusted person nearby and ask them to stay with you.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 7. SETTINGS VIEW ================= -->
+        <section class="view" id="view-settings" data-view="settings" aria-labelledby="settingsHeading" hidden>
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">PREFERENCES &amp; TRANSPARENCY</span>
+              <h1 id="settingsHeading">Settings</h1>
+              <p class="view-subtitle">
+                Personalize your space and review how MindSathi handles your data and Gemini connection.
+              </p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <article class="card">
+              <h2>Personalization</h2>
+              <form id="settingsForm" class="settings-form">
+                <div class="form-row">
+                  <label class="field-label" for="settingsName">First name or nickname (optional)</label>
+                  <input type="text" id="settingsName" class="text-input" maxlength="40" placeholder="Used only for your warm greeting on Home">
+                </div>
+                <div class="form-row">
+                  <label class="field-label" for="settingsLanguage">Default companion language</label>
+                  <select id="settingsLanguage" class="select-input">
+                    <option value="auto">Auto-detect (English / Hindi / Hinglish)</option>
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="hinglish">Hinglish</option>
+                  </select>
+                </div>
+                <label class="toggle-row">
+                  <input type="checkbox" id="settingsReducedMotion">
+                  <span>Reduce subtle background &amp; breathing animations</span>
+                </label>
+                <div class="card-actions">
+                  <button type="submit" class="btn btn-primary">Save preferences</button>
+                  <span class="copy-status" id="settingsSavedStatus" aria-live="polite"></span>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2>Backend &amp; Gemini API Status</h2>
+              <p class="card-body-text">
+                Live status checked from the FastAPI <code>/health</code> endpoint:
+              </p>
+              <dl class="status-details" id="healthDetailsList">
+                <div>
+                  <dt>Service</dt>
+                  <dd id="healthServiceVal">Checking…</dd>
+                </div>
+                <div>
+                  <dt>Backend Status</dt>
+                  <dd id="healthStatusVal">Checking…</dd>
+                </div>
+                <div>
+                  <dt>Gemini API Configured</dt>
+                  <dd id="healthGeminiVal">Checking…</dd>
+                </div>
+              </dl>
+              <button type="button" class="btn btn-secondary btn-sm" id="recheckHealthBtn">Re-check connection</button>
+            </article>
+
+            <article class="card card-full-span">
+              <h2>Data &amp; Privacy Transparency</h2>
+              <ul class="transparency-list">
+                <li><strong>No server database yet:</strong> Mood check-ins, journal entries, and preferences are stored only in this browser's <code>localStorage</code>. Nothing is synced to an external account.</li>
+                <li><strong>AI chat messages:</strong> When you send a message in AI Companion, it is sent to this app's FastAPI backend (<code>POST /api/chat</code>) and Gemini API solely to generate your reply.</li>
+                <li><strong>Not a clinical tool:</strong> MindSathi AI does not diagnose, prescribe medication, or replace qualified mental health care or emergency services.</li>
+              </ul>
+              <div class="card-actions">
+                <button type="button" class="btn btn-danger-outline" id="clearLocalDataBtn">Clear all local browser data</button>
+                <span class="copy-status" id="clearDataStatus" aria-live="polite"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification container -->
+  <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

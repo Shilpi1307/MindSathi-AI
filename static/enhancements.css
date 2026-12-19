@@ -1,0 +1,881 @@
+/* ==========================================================================
+   MindSathi AI — Aesthetic Themes, Home Sanctuary UX, Settings & Goals
+   ========================================================================== */
+
+/* ---------- 1. Ambient Color Themes ---------- */
+
+/* Lotus Dawn — Soft Rose Ivory, Warm Plum & Terracotta */
+html[data-theme="lotus"] {
+  --bg-canvas: #fdf6f4;
+  --bg-canvas-2: #f9eff4;
+  --surface: rgba(255, 252, 251, 0.9);
+  --surface-solid: #ffffff;
+  --surface-tint: #fcf3f5;
+  --surface-lavender: #f7eef8;
+  --surface-warm: #fef6f0;
+  --text-primary: #2d1b28;
+  --text-secondary: #684c5f;
+  --text-muted: #8f7386;
+  --teal-700: #7c3659;
+  --teal-600: #98466d;
+  --teal-500: #b25a84;
+  --teal-100: #f9e3ec;
+  --teal-50: #fdf1f6;
+  --sage-600: #9c5b49;
+  --sage-200: #f2dad2;
+  --sage-100: #faece7;
+  --border-subtle: rgba(124, 54, 89, 0.11);
+  --border-strong: rgba(124, 54, 89, 0.2);
+}
+
+html[data-theme="lotus"] .sidebar {
+  background: rgba(253, 246, 245, 0.88);
+}
+html[data-theme="lotus"] .topbar {
+  background: rgba(253, 246, 244, 0.8);
+}
+html[data-theme="lotus"] .dashboard-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 209, 186, 0.32), transparent 52%),
+    linear-gradient(125deg, #5f2745 0%, #8b3d63 55%, #a85c52 100%);
+}
+
+/* Ocean Mist — Cool Sky Linen, Slate Seafoam & Deep Cobalt Teal */
+html[data-theme="ocean"] {
+  --bg-canvas: #f2f7fb;
+  --bg-canvas-2: #edf5f8;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-tint: #eff6fb;
+  --surface-lavender: #eef2fb;
+  --surface-warm: #f5f9fc;
+  --text-primary: #142838;
+  --text-secondary: #466178;
+  --text-muted: #6f889e;
+  --teal-700: #164e78;
+  --teal-600: #1e6698;
+  --teal-500: #2b80b8;
+  --teal-100: #dfeef9;
+  --teal-50: #eff7fd;
+  --sage-600: #2a787c;
+  --sage-200: #cfe9ea;
+  --sage-100: #e7f5f5;
+  --border-subtle: rgba(22, 78, 120, 0.1);
+  --border-strong: rgba(22, 78, 120, 0.18);
+}
+
+html[data-theme="ocean"] .sidebar {
+  background: rgba(244, 249, 253, 0.88);
+}
+html[data-theme="ocean"] .topbar {
+  background: rgba(242, 247, 251, 0.8);
+}
+html[data-theme="ocean"] .dashboard-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(145, 213, 242, 0.3), transparent 52%),
+    linear-gradient(125deg, #123c5c 0%, #1d628c 55%, #267985 100%);
+}
+
+/* Twilight Sanctuary — Restful Calming Dark Mode */
+html[data-theme="twilight"] {
+  --bg-canvas: #0f1919;
+  --bg-canvas-2: #132121;
+  --surface: rgba(23, 38, 38, 0.92);
+  --surface-solid: #1b2d2d;
+  --surface-tint: #162626;
+  --surface-lavender: #212234;
+  --surface-warm: #222926;
+  --text-primary: #eaf4f2;
+  --text-secondary: #a9c3be;
+  --text-muted: #799691;
+  --teal-700: #2ea89c;
+  --teal-600: #35b5a8;
+  --teal-500: #4cc9bc;
+  --teal-100: rgba(53, 181, 168, 0.18);
+  --teal-50: rgba(53, 181, 168, 0.1);
+  --sage-600: #77bfa3;
+  --sage-200: rgba(119, 191, 163, 0.25);
+  --sage-100: rgba(119, 191, 163, 0.14);
+  --lavender-600: #b8abeb;
+  --lavender-200: rgba(184, 171, 235, 0.28);
+  --lavender-100: rgba(184, 171, 235, 0.14);
+  --danger-600: #f0837c;
+  --danger-100: rgba(240, 131, 124, 0.14);
+  --border-subtle: rgba(169, 195, 190, 0.12);
+  --border-strong: rgba(169, 195, 190, 0.22);
+  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 22px 48px -16px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="twilight"] .sidebar {
+  background: rgba(15, 26, 26, 0.92);
+}
+html[data-theme="twilight"] .topbar {
+  background: rgba(15, 25, 25, 0.84);
+}
+html[data-theme="twilight"] .dashboard-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(102, 90, 168, 0.35), transparent 52%),
+    linear-gradient(125deg, #133836 0%, #184c48 55%, #23494a 100%);
+}
+html[data-theme="twilight"] .card-wellbeing-summary,
+html[data-theme="twilight"] .card-companion-welcome,
+html[data-theme="twilight"] .card-daily-suggestion {
+  background: linear-gradient(155deg, rgba(24, 40, 40, 0.95), rgba(20, 34, 38, 0.92));
+}
+html[data-theme="twilight"] .btn-primary {
+  color: #091817;
+}
+
+/* ---------- 2. Font Scale Comfort ---------- */
+html[data-font-scale="compact"] {
+  font-size: 15px;
+}
+html[data-font-scale="normal"] {
+  font-size: 16px;
+}
+html[data-font-scale="large"] {
+  font-size: 17.2px;
+}
+
+/* ---------- 3. Home UX Upgrade 1: Inline One-Line Companion Bar ---------- */
+.hero-quick-chat {
+  margin-top: 20px;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 7px 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px -12px rgba(6, 28, 26, 0.42);
+  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.hero-quick-chat:focus-within {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 32px -10px rgba(6, 28, 26, 0.55), 0 0 0 3px rgba(255, 255, 255, 0.16);
+}
+
+.hero-quick-icon {
+  color: #d7f7ee;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.hero-quick-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.92rem;
+  padding: 7px 2px;
+}
+
+.hero-quick-input::placeholder {
+  color: rgba(236, 250, 246, 0.78);
+}
+
+.hero-quick-input:focus {
+  outline: none;
+}
+
+.hero-quick-submit {
+  flex-shrink: 0;
+  border: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #134e4a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.hero-quick-submit:hover {
+  transform: translateY(-1px);
+  background: #f0fbf8;
+}
+
+html[data-theme="lotus"] .hero-quick-submit {
+  color: #6b294c;
+}
+html[data-theme="ocean"] .hero-quick-submit {
+  color: #14496e;
+}
+
+@media (max-width: 560px) {
+  .hero-quick-chat {
+    border-radius: 16px;
+    padding: 8px 10px;
+    flex-wrap: wrap;
+  }
+  .hero-quick-submit {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ---------- 4. Home UX Upgrade 2: Interactive 60-Second Calm Orb ---------- */
+.hero-orb-card {
+  max-width: 330px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.hero-orb-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-orb-counter {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #e6faf4;
+}
+
+.hero-calm-orb-btn {
+  position: relative;
+  width: 122px;
+  height: 122px;
+  margin: 4px 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.46),
+    rgba(191, 240, 226, 0.2) 58%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 22px rgba(255, 255, 255, 0.22),
+    0 10px 28px -8px rgba(7, 29, 27, 0.45);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 900ms ease, border-color 300ms ease;
+}
+
+.hero-calm-orb-btn:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-orb-halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  transition: transform 1200ms ease, opacity 600ms ease;
+}
+
+.hero-calm-orb-btn.phase-inhale {
+  transform: scale(1.15);
+  transition-duration: 4000ms;
+  box-shadow:
+    inset 0 0 28px rgba(255, 255, 255, 0.38),
+    0 0 36px rgba(196, 248, 233, 0.42);
+}
+
+.hero-calm-orb-btn.phase-hold {
+  transform: scale(1.15);
+  transition-duration: 600ms;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-calm-orb-btn.phase-exhale {
+  transform: scale(0.92);
+  transition-duration: 6000ms;
+}
+
+body.reduce-motion .hero-calm-orb-btn,
+body.reduce-motion .hero-calm-orb-btn.phase-inhale,
+body.reduce-motion .hero-calm-orb-btn.phase-hold,
+body.reduce-motion .hero-calm-orb-btn.phase-exhale {
+  transform: none;
+  transition: border-color 200ms ease;
+}
+
+.hero-orb-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+}
+
+.hero-orb-core strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.hero-orb-core small {
+  font-size: 0.73rem;
+  color: rgba(235, 251, 246, 0.88);
+}
+
+.hero-orb-quote {
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.42 !important;
+  color: rgba(239, 251, 247, 0.9) !important;
+}
+
+/* ---------- 5. Home UX Upgrade 3: Today's Gentle 3-Step Plan ---------- */
+.card-gentle-plan {
+  grid-column: span 12;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, var(--surface-solid), var(--surface-tint));
+  border: 1px solid var(--border-strong);
+}
+
+.gentle-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.gentle-plan-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: var(--teal-50);
+  border: 1px solid var(--border-subtle);
+}
+
+.plan-ring-svg {
+  width: 36px;
+  height: 36px;
+  transform: rotate(-90deg);
+}
+
+.plan-ring-track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 4;
+}
+
+.plan-ring-fill {
+  fill: none;
+  stroke: var(--teal-600);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.plan-meter-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.plan-meter-copy strong {
+  font-size: 0.86rem;
+  color: var(--teal-700);
+}
+
+.plan-meter-copy span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.gentle-plan-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 920px) {
+  .gentle-plan-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan-step-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 15px;
+  background: var(--surface-solid);
+  border: 1.5px solid var(--border-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.plan-step-tile:hover {
+  transform: translateY(-1px);
+  border-color: var(--teal-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.plan-step-tile.done {
+  background: var(--sage-100);
+  border-color: var(--sage-200);
+}
+
+.plan-step-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--teal-50);
+  color: var(--teal-700);
+  border: 1.5px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.plan-step-tile.done .plan-step-check {
+  background: var(--teal-600);
+  border-color: var(--teal-600);
+  color: #ffffff;
+}
+
+html[data-theme="twilight"] .plan-step-tile.done .plan-step-check {
+  color: #081817;
+}
+
+.plan-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-step-body strong {
+  font-size: 0.89rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.plan-step-body small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan-step-cta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--teal-600);
+  white-space: nowrap;
+}
+
+.plan-step-tile.done .plan-step-cta {
+  color: var(--sage-600);
+}
+
+.card-pulse-focus {
+  box-shadow: 0 0 0 3px var(--teal-500), var(--shadow-md) !important;
+}
+
+/* ---------- 6. Aesthetic Settings Layout & Controls ---------- */
+.settings-feature-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.settings-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.settings-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+.badge-teal {
+  background: var(--teal-50);
+}
+.badge-lavender {
+  background: var(--lavender-100);
+}
+.badge-sage {
+  background: var(--sage-100);
+}
+.badge-amber {
+  background: var(--surface-warm);
+}
+
+.settings-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .settings-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.theme-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 520px) {
+  .theme-swatches-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.theme-swatch-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface-tint);
+  border: 1.5px solid var(--border-subtle);
+  text-align: left;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.theme-swatch-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--teal-500);
+}
+
+.theme-swatch-card.active {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  box-shadow: 0 4px 14px -4px rgba(26, 122, 114, 0.22);
+}
+
+.swatch-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.swatch-sage {
+  background: linear-gradient(135deg, #1a7a72 0%, #74a892 55%, #f8f5ef 100%);
+}
+.swatch-lotus {
+  background: linear-gradient(135deg, #8b3d63 0%, #d48c84 55%, #fdf6f4 100%);
+}
+.swatch-ocean {
+  background: linear-gradient(135deg, #164e78 0%, #48a9b5 55%, #f2f7fb 100%);
+}
+.swatch-twilight {
+  background: linear-gradient(135deg, #0f1919 0%, #1f4f4b 60%, #4cc9bc 100%);
+}
+
+.swatch-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.swatch-info strong {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+.swatch-info small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.comfort-controls-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.segmented-control {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-subtle);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.seg-btn {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.seg-btn.active {
+  background: var(--surface-solid);
+  color: var(--teal-700);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Modern Pill Toggle Switches */
+.switch-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modern-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.modern-switch-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.modern-switch-row strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.modern-switch-row small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+input.modern-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(116, 138, 136, 0.35);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 180ms ease;
+}
+
+input.modern-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input.modern-switch:checked {
+  background: var(--teal-600);
+}
+input.modern-switch:checked::after {
+  transform: translateX(18px);
+}
+
+/* Bottom Trust Strip */
+.trust-strip-card {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, var(--surface-tint), var(--surface-lavender));
+}
+
+.trust-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .trust-strip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trust-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.trust-pillar-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+.trust-pillar h3 {
+  margin: 0 0 4px;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+.trust-pillar p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ---------- 7. Check-In Reflection & Wellbeing Goals ---------- */
+.checkin-support-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--teal-50), var(--surface-lavender));
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkin-support-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.checkin-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.goals-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.goal-compose-form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 680px) {
+  .goal-compose-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.goals-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.goal-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--border-subtle);
+}
+
+.goal-item-row.completed {
+  background: var(--sage-100);
+  opacity: 0.86;
+}
+.goal-item-row.completed .goal-title-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.goal-check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  cursor: pointer;
+  font-size: 0.93rem;
+}
+
+.goal-cat-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-solid);
+  color: var(--teal-700);
+  border: 1px solid var(--border-subtle);
+}
+
+.cloud-consent-banner-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.consent-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--teal-50);
+  color: var(--teal-700);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
